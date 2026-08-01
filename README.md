@@ -1,21 +1,21 @@
 # vryakn-pve-arm64
 
-> **Proxmox VE (PVE) 8.x / 9.x ARM64 (AArch64) Custom Port & Repository**  
+> **Proxmox VE (PVE) 8.x / 9.x AArch64 (ARM64) Universal Port & Repository**  
 > Maintained by [@manciniputra28](https://github.com/manciniputra28) (vryakn)
 
 ---
 
 ## 📌 Overview
 
-`vryakn-pve-arm64` adalah proyek pembuatan dan pendistribusian **APT Repository Proxmox VE (PVE) untuk arsitektur AArch64 / ARM64**. Proyek ini bertujuan untuk membawa ekosistem Proxmox VE ke perangkat berbasis ARM64 modern (Single Board Computers, ARM Cloud Servers, dan perangkat ARM64 teruji lainnya).
+`vryakn-pve-arm64` adalah proyek pembuatan dan pendistribusian **APT Repository Proxmox VE (PVE)** secara universal untuk seluruh perangkat bersertifikasi **AArch64 / ARM64** (Single Board Computers seperti Raspberry Pi / Orange Pi, Server ARM64 Cloud/Baremetal, Ampere Altra, Apple Silicon VMs, dan sistem berbasis ARM64 64-bit umum lainnya).
 
 ---
 
 ## 🚀 Features
 
-- **Proxmox VE 8.x / 9.x Packages**: Porting komponen inti PVE (`pve-cluster`, `pve-manager`, `proxmox-ve`, `pve-qemu-kvm`, dll.) ke `arm64`.
-- **Self-Hosted APT Repository**: Kemudahan instalasi paket via `apt update && apt install proxmox-ve`.
-- **Native & Chroot Build Support**: Dukungan skrip kompilasi paket di lingkungan Debian ARM64 murni (termasuk Android/Termux root chroot).
+- **Universal AArch64 Support**: Kompatibel dengan semua sistem operasi berbasis Debian 12 (Bookworm) / Debian 13 (Trixie) pada arsitektur ARM64 / AArch64.
+- **Proxmox VE Core Packages**: Porting komponen inti PVE (`pve-cluster`, `pve-manager`, `proxmox-ve`, `pve-qemu-kvm`, dll.) ke `arm64`.
+- **Self-Hosted High Availability Repository**: Didukung oleh CDN mirror & Nginx reverse proxy.
 - **Automated CI/CD**: Pembangunan dan kompilasi otomatis berbasis GitHub Actions ARM64 runners.
 
 ---
@@ -24,12 +24,12 @@
 
 ### 1. Import GPG Key
 ```bash
-curl -fsSL https://manciniputra28.github.io/vryakn-pve-arm64/key.gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/vryakn-pve-arm64.gpg
+curl -fsSL https://proxmox.repo.nyxcdn.biz.id/key.gpg | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/vryakn-pve-arm64.gpg
 ```
 
 ### 2. Tambahkan Source List
 ```bash
-echo "deb [signed-by=/etc/apt/trusted.gpg.d/vryakn-pve-arm64.gpg] https://manciniputra28.github.io/vryakn-pve-arm64 bookworm pve-no-subscription" | sudo tee /etc/apt/sources.list.d/vryakn-pve-arm64.list
+echo "deb [signed-by=/etc/apt/trusted.gpg.d/vryakn-pve-arm64.gpg] https://proxmox.repo.nyxcdn.biz.id/bookworm pve-no-subscription" | sudo tee /etc/apt/sources.list.d/vryakn-pve-arm64.list
 ```
 
 ### 3. Update & Install Proxmox VE
@@ -40,16 +40,17 @@ sudo apt install proxmox-ve
 
 ---
 
-## 💻 Native Chroot Environment (Development / Build Node)
+## 💻 Building From Source (Debian ARM64 / AArch64 Any Device)
 
-Untuk menggunakan HP Samsung A14 5G / Linux ARM64 sebagai Lingkungan Build:
+Proyek ini dapat dikompilasi di perangkat **AArch64 / ARM64** manapun yang menjalankan lingkungan Debian ARM64 murni atau Chroot:
 
 ```bash
-# Masuk ke Debian 13 (Trixie) ARM64 Native Chroot:
-su
-export DEBIAN_PATH=/data/data/com.termux/files/usr/var/lib/proot-distro/containers/debian/rootfs
-chroot $DEBIAN_PATH /lib/ld-linux-aarch64.so.1 /bin/bash
-export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Clone repository
+git clone https://github.com/manciniputra28/vryakn-pve-arm64.git
+cd vryakn-pve-arm64
+
+# Siapkan alat kompilasi Debian
+sudo apt update && sudo apt install -y build-essential devscripts git reprepro gnupg
 ```
 
 ---
